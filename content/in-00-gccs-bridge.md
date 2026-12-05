@@ -92,6 +92,6 @@ Reading the seam first would have found this — strong internal health, thin cr
 
 ## The bridge is the business, again
 
-The centres that win the next decade of work will be the ones whose leaders treated the relationship with the parent as something to build, not something to assume. It is the highest-leverage team investment a GCC can make, and almost no one is making it deliberately — because the seam is invisible from inside either office, and the physics of distance quietly does its work while everyone attends to the half of the team that was already fine.
+The centres that win the next decade of work will be the ones whose leaders treated the relationship with the parent as something to build, not something to assume. It is the most valuable team investment a GCC can make, and almost no one is making it deliberately — because the seam is invisible from inside either office, and the physics of distance quietly does its work while everyone attends to the half of the team that was already fine.
 
 Read the seam, build the connection across it on purpose, reach the leadership relationship specifically, and confirm it is strengthening. That is how a GCC stops being one company pretending to be one team and becomes one — and how a centre full of capable people finally gets treated as the capability it already is. The org chart made them one company in a day. Only the deliberate work across the seam makes them one team, and that work is the whole difference between a centre that is tolerated and one that is trusted with the future.

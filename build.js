@@ -30,7 +30,7 @@ const SITE = {
     YouTube: 'https://www.youtube.com/@teambeamoutings',
     Facebook: 'https://www.facebook.com/teambeamoutings'
   },
-  ogImage: 'https://teambeam.blog/assets/og-default.png'
+  ogImage: 'https://teambeam.blog/assets/img/og-default.png'
 };
 
 // Fixed pillar colour system — each pillar owns one accent that never changes between updates.
@@ -75,6 +75,7 @@ function parseFrontmatter(raw){
     if(!line.trim() || /^\s*#/.test(line)) return;
     const i = line.indexOf(':'); if(i<0) return;
     const k = line.slice(0,i).trim(); let v = line.slice(i+1).trim();
+    if(v.length>1 && ((v[0]==='"'&&v.slice(-1)==='"')||(v[0]==="'"&&v.slice(-1)==="'"))) v = v.slice(1,-1).trim(); // strip wrapping quotes
     if(v.startsWith('[')||v.startsWith('{')){ try{ v = JSON.parse(v);}catch(e){/* leave string */} }
     meta[k]=v;
   });
@@ -140,6 +141,9 @@ function head(p){
 <link rel="canonical" href="${attr(url)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0D2137">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="${p.ogType||'website'}">
 <meta property="og:site_name" content="TeamBeam Blog">
 <meta property="og:title" content="${attr(p.title)}">
