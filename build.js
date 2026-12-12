@@ -76,6 +76,7 @@ function parseFrontmatter(raw){
     const i = line.indexOf(':'); if(i<0) return;
     const k = line.slice(0,i).trim(); let v = line.slice(i+1).trim();
     if(v.length>1 && ((v[0]==='"'&&v.slice(-1)==='"')||(v[0]==="'"&&v.slice(-1)==="'"))) v = v.slice(1,-1).trim(); // strip wrapping quotes
+    if(typeof v==='string' && !v.startsWith('[') && !v.startsWith('{')) v = v.replace(/\\"/g,'"');
     if(v.startsWith('[')||v.startsWith('{')){ try{ v = JSON.parse(v);}catch(e){/* leave string */} }
     meta[k]=v;
   });
@@ -83,7 +84,8 @@ function parseFrontmatter(raw){
 }
 
 // Minimal, deterministic Markdown -> HTML for the subset we author.
-function md(src){
+function md(src, heads){
+  const used={};
   const lines = src.replace(/\r\n/g,'\n').split('\n');
   const out=[]; let i=0;
   const inline = t => esc(t)
@@ -93,7 +95,7 @@ function md(src){
   while(i<lines.length){
     let line=lines[i];
     if(!line.trim()){i++;continue;}
-    if(/^#{1,6}\s/.test(line)){const l=line.match(/^#+/)[0].length;out.push(`<h${l}>${inline(line.replace(/^#+\s/,''))}</h${l}>`);i++;continue;}
+    if(/^#{1,6}\s/.test(line)){const l=line.match(/^#+/)[0].length;const raw=line.replace(/^#+\s/,'');let id=slugify(raw.replace(/[*_`]/g,''))||'section';if(used[id]){used[id]++;id+='-'+used[id];}else used[id]=1;if(heads&&l===2)heads.push({id,text:raw.replace(/[*_`]/g,'')});out.push(`<h${l} id="${id}">${inline(raw)}</h${l}>`);i++;continue;}
     if(/^---\s*$/.test(line)){out.push('<hr>');i++;continue;}
     if(/^>\s?/.test(line)){const b=[];while(i<lines.length&&/^>\s?/.test(lines[i])){b.push(lines[i].replace(/^>\s?/,''));i++;}out.push(`<blockquote>${inline(b.join(' '))}</blockquote>`);continue;}
     if(/^\s*[-*]\s+/.test(line)){const items=[];while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i])){items.push(`<li>${inline(lines[i].replace(/^\s*[-*]\s+/,''))}</li>`);i++;}out.push(`<ul>${items.join('')}</ul>`);continue;}
@@ -291,7 +293,7 @@ function newsletterBlock(){
     ? `<form class="nl__form" action="${attr(act)}" method="post"><label class="sr" for="nl-email">Email address</label><input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"><button class="cta" type="submit">Subscribe</button></form>`
     : `<a class="cta" href="mailto:${SITE.emails.in}?subject=${encodeURIComponent('Subscribe me to '+SITE.newsletterName)}&body=${encodeURIComponent('Please add me to '+SITE.newsletterName+'. I agree to receive it by email.')}">Subscribe by email</a>`;
   return `<section class="nl" aria-labelledby="nl-h"><div class="nl__in">
-    <div><h2 id="nl-h">${esc(SITE.newsletterName)}</h2><p>One story, one guide and one idea a month, on how teams work and how to prove it. No filler.</p></div>
+    <div class="nl__t">${beamHead('nl__head')}<div><h2 id="nl-h">${esc(SITE.newsletterName)}</h2><p>One story, one guide and one idea a month, on how teams work and how to prove it. No filler.</p></div>
     <div>${form}<p class="nl__fine">${esc(consent)}</p></div>
   </div></section>`;
 }
@@ -346,13 +348,46 @@ ${opts.noNewsletter?'':newsletterBlock()}
 </body></html>`;
 }
 
+
+/* ---------------------------------------------------------------- ILLUSTRATIONS + BEAM POSES
+ * Spot illustrations are original geometric drawings, one per pillar, built from the pillar colour.
+ * Beam is the same character everywhere: poses are real frames of the approved wave clip
+ * (assets/img/beam-pose-*-v1.webp) plus a head crop (beam-head-v1.webp). No labels or marks on any of them. */
+function spot(key, c){
+  const n='#0D2137', a='#E8940F', f=`fill="${c}"`, fn=`fill="${n}"`, fa=`fill="${a}"`;
+  let g='';
+  if(key==='P1'){ for(let i=0;i<8;i++){const t=i/8*Math.PI*2-Math.PI/2;g+=`<circle cx="${(120+40*Math.cos(t)).toFixed(1)}" cy="${(60+40*Math.sin(t)).toFixed(1)}" r="${i===0?9:7}" ${i===0?fa:f}/>`;} g+=`<circle cx="120" cy="60" r="40" fill="none" stroke="${n}" stroke-opacity=".18" stroke-width="2"/><circle cx="120" cy="60" r="15" ${fn}/>`; }
+  else if(key==='P2'){ g=`<rect x="64" y="70" width="28" height="32" rx="4" ${f} opacity=".55"/><rect x="106" y="50" width="28" height="52" rx="4" ${f} opacity=".8"/><rect x="148" y="24" width="28" height="78" rx="4" ${f}/><polyline points="78,62 120,42 162,16" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="16" r="6" ${fa}/><line x1="50" y1="102" x2="190" y2="102" stroke="${n}" stroke-opacity=".3" stroke-width="2"/>`; }
+  else if(key==='P3'){ for(let i=0;i<5;i++) g+=`<rect x="${42+30*i}" y="${96-(18+14*i)}" width="26" height="${18+14*i}" rx="4" ${i===4?fa:f} opacity="${i===4?1:(.45+i*.13).toFixed(2)}"/>`; }
+  else if(key==='P4'){ g=`<line x1="30" y1="70" x2="210" y2="70" stroke="${n}" stroke-opacity=".3" stroke-width="3"/>`; [40,80,120,160,200].forEach((x,i)=>{g+=`<circle cx="${x}" cy="70" r="${i===2?12:7}" ${i===2?fa:f}/><line x1="${x}" y1="70" x2="${x}" y2="${i===2?30:48}" stroke="${n}" stroke-opacity=".35" stroke-width="2"/>`;}); }
+  else if(key==='P5'){ const P=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" /><path d="M${x-r*1.7} ${y+r*3.2} q${r*1.7} ${-r*2.6} ${r*3.4} 0z"/>`; g=`<g ${f} opacity=".55">${P(70,48,12)}</g><g ${f} opacity=".55">${P(170,48,12)}</g><g ${fa}>${P(120,40,16)}</g>`; }
+  else if(key==='P6'){ for(let r=0;r<2;r++)for(let q=0;q<3;q++) g+=`<rect x="${52+q*52}" y="${22+r*44}" width="44" height="36" rx="6" ${(r===1&&q===1)?fa:f} opacity="${(r===1&&q===1)?1:(.4+q*.15).toFixed(2)}"/>`; }
+  else if(key==='P7'){ [[46,44],[70,70],[94,54],[118,82],[142,40],[166,64],[190,50]].forEach(([x,h],i)=>{g+=`<rect x="${x-10}" y="${102-h}" width="22" height="${h}" rx="2" ${i===3?fa:f} opacity="${i===3?1:.6}"/>`;}); g+=`<line x1="30" y1="102" x2="210" y2="102" stroke="${n}" stroke-opacity=".3" stroke-width="2"/>`; }
+  else if(key==='P8'){ g=`<circle cx="76" cy="62" r="26" ${f}/><rect x="136" y="38" width="48" height="48" rx="8" ${fn}/><path d="M104 62 C116 30 124 30 136 56" fill="none" stroke="${a}" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="120" cy="30" r="6" ${fa}/>`; }
+  else if(key==='P9'){ g=`<rect x="60" y="26" width="120" height="74" rx="8" fill="none" stroke="${n}" stroke-opacity=".3" stroke-width="2"/><rect x="60" y="26" width="120" height="16" rx="8" ${f}/>`; for(let r=0;r<3;r++)for(let q=0;q<5;q++){const x=76+q*22,y=56+r*16,hot=(r===1&&q===3);g+=`<circle cx="${x}" cy="${y}" r="${hot?7:3}" ${hot?fa:f} opacity="${hot?1:.5}"/>`;} }
+  else { g=`<line x1="70" y1="100" x2="70" y2="22" stroke="${n}" stroke-width="3"/><line x1="120" y1="100" x2="120" y2="30" stroke="${n}" stroke-width="3"/><line x1="170" y1="100" x2="170" y2="40" stroke="${n}" stroke-width="3"/><path d="M70 22 L108 34 L70 46z" ${f}/><path d="M120 30 L158 42 L120 54z" ${fa}/><path d="M170 40 L204 50 L170 60z" ${f} opacity=".6"/>`; }
+  return `<svg class="spot" viewBox="0 0 240 120" role="img" aria-hidden="true" focusable="false">${g}</svg>`;
+}
+const POSES = { wave:[384,640], hello:[384,640], point:[384,640] };
+function beamPose(pose, cls){
+  const d=POSES[pose]; return `<img class="beamfig ${cls||''}" src="/assets/img/beam-pose-${pose}-v1.webp" width="${d[0]}" height="${d[1]}" alt="" loading="lazy" decoding="async">`;
+}
+function beamHead(cls){ return `<img class="beamhead ${cls||''}" src="/assets/img/beam-head-v1.webp" width="240" height="240" alt="" loading="lazy" decoding="async">`; }
+
+function tagList(a){ return String(a.tags||'').split(',').map(t=>t.trim()).filter(Boolean); }
+function relatedByTags(a, all, n){
+  const t = new Set(tagList(a).map(x=>x.toLowerCase()));
+  return all.filter(x=>x.slug!==a.slug).map(x=>({x, sc: tagList(x).filter(y=>t.has(y.toLowerCase())).length*2 + (x.pillar===a.pillar?1:0)}))
+    .filter(o=>o.sc>0).sort((p,q)=>q.sc-p.sc || (q.x.date||'').localeCompare(p.x.date||'')).slice(0,n).map(o=>o.x);
+}
+
 /* ---------------------------------------------------------------- CARDS */
 function card(a, o){
   o = o||{};
   const p = PILLARS[a.pillar];
   const who = authorOf(a);
   return `<a class="card" href="/${a.slug}/" style="--c:${p.color}" data-p="${p.slug}" data-t="${attr((a.title+' '+a.summary+' '+(a.tags||'')).toLowerCase())}">
-    <span class="card__edge"></span>
+    <span class="card__art" aria-hidden="true">${spot(a.pillar,p.color)}</span>
     <span class="card__eyebrow">${esc(p.name)}</span>
     ${o.num?`<span class="card__num" aria-hidden="true">${o.num}</span>`:''}
     <span class="card__title">${esc(a.title)}</span>
@@ -423,20 +458,41 @@ function articlePage(a, all){
   const svcInUrl = svcPath ? SITE.homes.in + svcPath : (a.service_url || SITE.homes.in);
   const svcUsUrl = svcPath ? SITE.homes.us + usTargetFor(svcPath) : (a.service_url ? '' : SITE.homes.us);
 
+  const heads=[]; const bodyHtml = md(a.body, heads);
+  const relTags = relatedByTags(a, all, 4);
+  const samePillar = all.filter(x=>x.pillar===a.pillar);
+  const idx = samePillar.findIndex(x=>x.slug===a.slug);
+  const newer = idx>0 ? samePillar[idx-1] : null, older = idx<samePillar.length-1 ? samePillar[idx+1] : null;
+  const picks = MENU.trending.filter(x=>x.slug!==a.slug).slice(0,3);
+  const shareUrl = encodeURIComponent(url), shareT = encodeURIComponent(a.title);
   const relHtml = `
     <section class="rel">
       ${rel.same.length?`<div class="rel__grp"><h2 class="rel__h">More from ${esc(p.name)}</h2><div class="grid grid--2">${rel.same.map(x=>card(x)).join('')}</div></div>`:''}
-      <div class="rel__grp"><h2 class="rel__h">Read more insights</h2><div class="grid grid--3">${rel.others.map(x=>card(x)).join('')}</div></div>
     </section>`;
-  const faqHtml = faq.length?`<section class="faq"><h2>Common questions</h2>${faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>`:'';
-  const keyAns = a.ai_summary ? `<p class="art__key"><span class="art__keyl">The short answer</span>${esc(a.ai_summary)}</p>` : '';
+  const faqHtml = faq.length?`<section class="faq" id="faq"><h2>Common questions</h2>${faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>`:'';
+  const keyAns = a.ai_summary ? `<div class="art__key">${beamHead('art__keyhead')}<p><span class="art__keyl">The short answer</span>${esc(a.ai_summary)}</p></div>` : '';
   const ser = a.series ? `<a class="art__series" href="/series/${slugify(a.series)}/">Series: ${esc(a.series)}</a>` : '';
+  const tocItems = heads.concat(faq.length?[{id:'faq',text:'Common questions'}]:[]);
+  const toc = tocItems.length>2 ? `<details class="toc" open><summary>In this article</summary><ol>${tocItems.map(h=>`<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></details>` : '';
+  const sideMini = x => `<a class="mini" href="/${x.slug}/" style="--c:${PILLARS[x.pillar].color}"><span class="mini__p">${esc(PILLARS[x.pillar].name)}</span><span class="mini__t">${esc(x.title)}</span><span class="mini__m">${esc(niceDate(x.date))} · ${esc(x.read)}</span></a>`;
+  const tagChips = tagList(a).map(t=>`<a class="tagc" href="/insights/?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
+  const pnav = (older||newer) ? `<nav class="pn" aria-label="More in ${attr(p.name)}">${older?`<a class="pn__a pn__a--prev" href="/${older.slug}/"><span>Previous in ${esc(p.name)}</span><b>${esc(older.title)}</b></a>`:'<span></span>'}${newer?`<a class="pn__a pn__a--next" href="/${newer.slug}/"><span>Next in ${esc(p.name)}</span><b>${esc(newer.title)}</b></a>`:'<span></span>'}</nav>` : '';
 
   return head({
     path:'/'+a.slug+'/', title:a.title+' · TeamBeam Blog', desc:a.summary, ai:a.ai_summary||a.summary,
     ogType:'article', nodes,
     article:{ published, modified, section:p.name, author: who? who.name : 'TeamBeam' }
   }) + `
+  <div class="progress" aria-hidden="true"><i id="prog" style="background:${p.color}"></i></div>
+  <div class="artlayout" style="--c:${p.color}">
+  <aside class="side side--l" aria-label="Article tools">
+    ${toc}
+    <div class="sb sb--share"><span class="sb__h">Share</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/intent/post?url=${shareUrl}&amp;text=${shareT}" rel="noopener">X</a>
+      <a href="mailto:?subject=${shareT}&amp;body=${shareUrl}">Email</a></div>
+    <a class="sb sb--back" href="/${p.slug}/">&larr; All of ${esc(p.name)}</a>
+  </aside>
   <article class="art" style="--c:${p.color}">
     ${crumbHtml(crumbs)}
     <div class="art__head">
@@ -447,18 +503,39 @@ function articlePage(a, all){
       ${ser}
     </div>
     ${keyAns}
-    <div class="art__body">${md(a.body)}</div>
-    <aside class="art__cta">
+    <div class="art__body">${bodyHtml}</div>
+    ${faqHtml}
+    ${pnav}
+  </article>
+  <aside class="side side--r" aria-label="Related">
+    <section class="sb sb--about"><div class="sb__art" aria-hidden="true">${spot(a.pillar,p.color)}</div>
+      <div class="sb__pad"><span class="sb__h">About this article</span>
+        <p class="sb__by">${who?`<b>${esc(who.name)}</b><span>${esc(who.role)}</span>`:'<b>The TeamBeam team</b>'}</p>
+        <p class="sb__when"><time datetime="${attr(published)}">${esc(niceDate(a.date))}</time> · ${esc(niceTime(a.time))}<br>${esc(a.read)}</p>
+        <a class="sb__pillar" href="/${p.slug}/"><span class="dot"></span>${esc(p.name)}</a>
+        ${tagChips?`<div class="tagcs">${tagChips}</div>`:''}</div></section>
+    ${relTags.length?`<section class="sb"><span class="sb__h">Related reads</span>${relTags.map(sideMini).join('')}</section>`:''}
+    <section class="sb sb--cta"><div class="sb__beam" aria-hidden="true">${beamPose('hello')}</div>
       <p class="art__ctahead">Want this for your team?</p>
-      <p>Tell us what you are trying to change. Write to ${mailBoth()} — or see the work on either home:</p>
+      <p>Tell us what you are trying to change. Write to ${mailBoth()}, or see the work on either home.</p>
       <span class="offer__routes">
         <a class="offer__route" href="${attr(svcInUrl)}" aria-label="${attr(svcLabel+' — India (teambeam.in)')}">India <span aria-hidden="true">&#8599;</span></a>
         ${svcUsUrl?`<a class="offer__route" href="${attr(svcUsUrl)}" aria-label="${attr(svcLabel+' — US (teambeam.us)')}">US <span aria-hidden="true">&#8599;</span></a>`:''}
-      </span>
-    </aside>
-    ${faqHtml}
-  </article>
+      </span></section>
+    ${picks.length?`<section class="sb"><span class="sb__h">Start here</span>${picks.map(sideMini).join('')}</section>`:''}
+    <section class="sb"><span class="sb__h">Browse by pillar</span><div class="pchips">${Object.values(PILLARS).map(q=>`<a href="/${q.slug}/" style="--c:${q.color}"><span class="dot"></span>${esc(q.name)}</a>`).join('')}</div></section>
+  </aside>
+  </div>
   ${relHtml}
+  <script>
+  (function(){var bar=document.getElementById('prog'),art=document.querySelector('.art__body');
+  function on(){var r=art.getBoundingClientRect(),h=art.offsetHeight-innerHeight*.5;var v=Math.min(1,Math.max(0,-r.top/Math.max(h,1)));bar.style.width=(v*100)+'%';}
+  addEventListener('scroll',on,{passive:true});on();
+  var links=[].slice.call(document.querySelectorAll('.toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');});var l=map[e.target.id];if(l)l.classList.add('on');}});},{rootMargin:'-20% 0px -70% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+  </script>
   ` + footer();
 }
 
@@ -467,10 +544,11 @@ function listPage(o){
   return head({path:o.path, title:o.title, desc:o.desc, nodes:o.nodes}) + `
   <section class="hub" style="--c:${o.color||'var(--blue)'}">
     ${crumbHtml(o.crumbs)}
-    <div class="hub__head">
-      <span class="hub__eyebrow"><span class="dot"></span>${esc(o.eyebrow)}</span>
+    <div class="hub__head hub__head--art">
+      <div><span class="hub__eyebrow"><span class="dot"></span>${esc(o.eyebrow)}</span>
       <h1>${esc(o.h1)}</h1>
-      <p>${esc(o.lead)}</p>
+      <p>${esc(o.lead)}</p></div>
+      <div class="hub__fig" aria-hidden="true">${o.pk?spot(o.pk,o.color):''}${beamPose('point')}</div>
     </div>
     ${o.list.length?`<div class="grid grid--3">${o.list.map(x=>card(x)).join('')}</div>`:`<p class="empty">Articles in this pillar are on the way. In the meantime, write to us at ${mailBoth()}.</p>`}
   </section>` + footer();
@@ -479,7 +557,7 @@ function pillarPage(key, all){
   const p = PILLARS[key];
   const list = all.filter(a=>a.pillar===key);
   const crumbs = [['Home','/'],[p.name,'/'+p.slug+'/']];
-  return listPage({ path:'/'+p.slug+'/', title:p.name+' · TeamBeam Blog', desc:p.blurb, color:p.color, eyebrow:'Pillar', h1:p.name, lead:p.blurb, list, crumbs,
+  return listPage({ path:'/'+p.slug+'/', title:p.name+' · TeamBeam Blog', desc:p.blurb, color:p.color, pk:key, eyebrow:'Pillar', h1:p.name, lead:p.blurb, list, crumbs,
     nodes:[ { '@type':'CollectionPage', name:p.name+' · TeamBeam Blog', url:SITE.origin+'/'+p.slug+'/', description:p.blurb,
       mainEntity:{'@type':'ItemList',itemListElement:list.map((a,i)=>({'@type':'ListItem',position:i+1,url:SITE.origin+'/'+a.slug+'/',name:a.title}))} }, breadcrumb(crumbs) ] });
 }
@@ -622,7 +700,7 @@ function insightsPage(all){
   return head({path:'/insights/', title:'All insights · TeamBeam Blog', desc:'Every TeamBeam insight, across all ten pillars. Search by topic.', nodes}) + `
   <section class="hub">
     ${crumbHtml(crumbs)}
-    <div class="hub__head"><span class="hub__eyebrow">Index</span><h1>All insights</h1><p>Everything we have written, newest first.</p></div>
+    <div class="hub__head hub__head--art"><div><span class="hub__eyebrow">Index</span><h1>All insights</h1><p>Everything we have written, newest first.</p></div><div class="hub__fig" aria-hidden="true">${beamPose('wave')}</div></div>
     <div class="filter"><label class="sr" for="q">Search insights</label><input id="q" type="search" placeholder="Search insights" autocomplete="off"><div class="chips">${chips}</div><p class="filter__n" id="fn" aria-live="polite"></p></div>
     <div class="grid grid--3" id="all">${all.map(x=>card(x)).join('')}</div>
     <p class="empty" id="none" hidden>Nothing matches. Try one word, or write to us at ${mailBoth()}.</p>
@@ -647,13 +725,14 @@ function aboutPage(arts){
     <p>This blog sits above both. It is where we set out how we think about team health, measurement, and the human layer of work — without a sales pitch on every line. When something here is useful to you, the right home is one link away.</p>
     <p>We do not run a comment section. If you want to push back, add to a point, or ask a question, write to us at ${mailBoth()}. We read every message.</p>
     <a class="cta" data-geo-cta href="${SITE.homes.go}">Talk to us</a>
+    <div class="prose__fig" aria-hidden="true">${beamPose('wave')}</div>
   </section>` + footer();
 }
 
 function notFoundPage(){
   return head({path:'/404.html', title:'Page not found · TeamBeam Blog', desc:'That page is not here.', nodes:[], noindex:true}) + `
   <section class="prose"><span class="hub__eyebrow">404</span><h1>That page is not here.</h1>
-    <p>It may have moved. Try <a href="/insights/">all insights</a>, or go back to the <a href="/">home page</a>.</p></section>` + footer({noNewsletter:true});
+    <p>It may have moved. Try <a href="/insights/">all insights</a>, or go back to the <a href="/">home page</a>.</p><div class="prose__fig" aria-hidden="true"><img class="beamfig" src="/assets/img/beam-v1-480.webp" width="288" height="480" alt="" decoding="async"></div></section>` + footer({noNewsletter:true});
 }
 
 /* ---------------------------------------------------------------- BUILD */
