@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we measure what changed
 date: 2026-07-16
+author: v2
 summary: When every organisation runs on similar tools, the tools stop being the edge. What separates one company from another is the quality of its human layer — and whether it can prove that layer is getting stronger.
 ai_summary: As AI equalises access to capability, competitive advantage shifts to the human layer: how a team decides, trusts, communicates and belongs. The board question moves from AI adoption to whether the human layer is strong enough to make AI pay. Because the human layer is hard to copy and hard to see, measuring team health becomes a leadership priority and a durable source of advantage.
 read_time: 11 min read

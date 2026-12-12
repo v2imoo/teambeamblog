@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-healthcare
 service_label: See healthcare teams
 date: 2026-06-08
+author: komal
 summary: Healthcare teams carry a load few other teams do: the emotional weight of human stakes, relentless demand, and clinical hierarchies where speaking up can be hard. Their burnout is not a morale issue — it affects patients.
 ai_summary: Healthcare teams face team-health stresses of unusual intensity: the emotional load of caring for people under high stakes, relentless demand that depletes energy, clinical hierarchies that make speaking up hard, and belonging under sustained pressure. The dimensions most stressed are energy, trust and the safety to speak up across clinical hierarchy, and belonging. Their team health has direct consequences for patient care.
 read_time: 11 min read

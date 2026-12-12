@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-06
+author: vani
 summary: Trust is the quietest of the eight dimensions and the one the other seven depend on. It is also the one that cannot be built with a speech — only with how a team handles being wrong.
 ai_summary: Trust inside a team has two parts — competence trust (believing colleagues are good enough to depend on) and vulnerability trust (being safe enough to admit a mistake, ask for help, or disagree). The second is rarer and decisive. It is built through safe failure over time, not through statements, and it can be read before and after an experience and tracked at Day 14, 30 and 60.
 read_time: 11 min read

@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve
 service_label: See who we serve
 date: 2026-07-12
+author: komal
 summary: A global capability centre is one company operating across two continents at once. That is its strength and its hardest problem — and it is exactly the seam where team health is won or lost.
 ai_summary: A GCC is a multinational's own team in India reporting to a parent abroad. Its central challenge is being one team across two continents, time zones and cultures. Team health at that seam — trust, belonging and alignment between the centre and the parent — decides whether a GCC is treated as a cost or a capability, and it has to be built deliberately because distance removes the accidental ways connection forms.
 read_time: 11 min read

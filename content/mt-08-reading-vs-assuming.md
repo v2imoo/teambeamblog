@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-23
+author: v2
 summary: The people closest to a team are often the most confident and the least accurate about what is actually wrong with it. Proximity feels like knowledge and is not, which is why reading beats assuming.
 ai_summary: Reading a team beats assuming you know it because the people closest to a team are confidently wrong about it more often than they realise. Proximity, the visible symptom, the leader's own position and motivated reasoning all distort the assumption, while a structured reading corrects for them. Confidence about a team is not evidence about it, which is why the method reads rather than assumes.
 read_time: 11 min read

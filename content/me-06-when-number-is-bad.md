@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-06-17
+author: v2
 summary: A reading that comes back bad is not a failure of measurement. It is the entire point of it. The temptation to soften, game, or bury a bad result is the temptation to throw away the thing you measured for.
 ai_summary: A bad reading is the point of measuring, not a failure of it — an honest bad result is what lets a team fix what is wrong, which is the entire purpose. The temptations to game, soften, or bury a bad reading all destroy the value of measuring by trading the truth for comfort. The value of measurement depends entirely on being willing to receive and act on bad news.
 read_time: 11 min read

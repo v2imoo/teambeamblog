@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-distributed-team-connection
 service_label: See distributed team connection
 date: 2026-06-19
+author: komal
 summary: Distance does not just make connection harder — it erodes it continuously. The connection a co-located team gets for free, a distributed team has to build on purpose, again and again, or watch it quietly disappear.
 ai_summary: Distributed teams face a continuous erosion of the connection that co-located teams get for free from proximity. Distance removes the ambient, informal connection-building of shared space, so belonging, communication, and trust decay unless deliberately rebuilt. Keeping a distributed team connected is not a one-time event but an ongoing practice of building on purpose what proximity used to provide automatically, or the connection quietly disappears.
 read_time: 11 min read

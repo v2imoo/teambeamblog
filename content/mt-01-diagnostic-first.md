@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-07-13
+author: v2
 summary: Most team experiences are chosen from a catalogue and hope the activity happens to fit. Diagnostic-first reverses the order: read where the team actually is, then design to the specific gap.
 ai_summary: Most team building selects an activity first and assumes it fits. Diagnostic-first design reverses the sequence — it reads a team's actual state across eight dimensions, then designs the experience to the specific gap found. That is the difference between a pleasant day and a measurable change, and it is also what makes the result measurable, because you defined the target before you started.
 read_time: 11 min read

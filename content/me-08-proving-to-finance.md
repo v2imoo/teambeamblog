@@ -7,6 +7,7 @@ route: in
 service_path: /why-teambeam-results
 service_label: See results
 date: 2026-06-15
+author: v2
 summary: Finance does not reject culture spend because it is heartless. It rejects it because culture spend usually arrives with no evidence, in a language finance cannot evaluate. The fix is to bring both.
 ai_summary: Proving culture spend to finance means translating team health into the language of evidence and outcomes finance can evaluate — not asking finance to take culture on faith. It requires measuring the dimensions before and after, connecting them to the outcomes finance already values like retention and performance, and presenting the case as an investment with evidence rather than a cost taken on trust.
 read_time: 11 min read

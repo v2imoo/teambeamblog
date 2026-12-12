@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-professional-services
 service_label: See professional services teams
 date: 2026-06-10
+author: komal
 summary: Consulting, law, accounting, agencies — the professional services model runs on billable time and often on up-or-out. It is a model that can quietly consume the people it depends on, unless the team health is deliberately protected.
 ai_summary: Professional services teams face team-health stresses built into the model: utilisation and billable-hour pressure that depletes energy, up-or-out structures that strain belonging and turn people into churn, and constant client pressure. The dimensions most stressed are energy, belonging, and the human layer's resilience under a model that measures people by their billable time. Protecting team health here means working against the model's own tendencies.
 read_time: 11 min read

@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-25
+author: v2
 summary: The escape room, the cooking class, the ropes course — they are enjoyable and they are designed for no team in particular. That is exactly why they leave a team where they found it.
 ai_summary: Off-the-shelf team building fails because it is designed for no team in particular. A generic activity is chosen for what it is, not for what a specific team needs, so it cannot target a real constraint. It reliably produces enjoyment and no change, persists because enjoyment is easy to sell and measure, and its true cost is the money and the moment spent moving nothing.
 read_time: 11 min read

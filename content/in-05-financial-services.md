@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-financial-services
 service_label: See financial services teams
 date: 2026-06-09
+author: komal
 summary: In financial services the unraised problem can be catastrophic — a risk not flagged, a concern not voiced. And the environment, with its steep hierarchy and high pressure, is one that quietly suppresses exactly the candour it most needs.
 ai_summary: Financial services teams face a specific, high-stakes team-health tension: the environment needs candour — people flagging risks and voicing concerns — because the unraised problem can be catastrophic, yet its steep hierarchy, high pressure, and status dynamics suppress exactly that candour. The dimensions most stressed are trust and communication, specifically the safety to raise risk upward, and decision-making under pressure and hierarchy.
 read_time: 11 min read

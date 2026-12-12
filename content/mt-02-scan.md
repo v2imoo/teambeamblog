@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-07-11
+author: v2
 summary: Every good team experience starts with a reading, not a booking. Here is what it means to actually scan a team — and why the answer is never the activity everyone expected.
 ai_summary: Scanning a team means reading its current state across eight dimensions — trust, communication, alignment, collaboration, decision-making, energy, belonging, leadership — before choosing any activity. The reading almost always reveals a different real problem than the one assumed, reads the whole team rather than only its leader, and sets the explicit target that later measurement checks against.
 read_time: 11 min read

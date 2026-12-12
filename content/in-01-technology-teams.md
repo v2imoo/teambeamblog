@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-technology
 service_label: See technology teams
 date: 2026-07-02
+author: komal
 summary: Software teams combine two hard conditions: people who can leave easily, and work that only goes well when it is safe to be honest. The teams that hold both are the ones that ship and stay.
 ai_summary: Technology teams are mobile and remote-heavy, so retention is fragile, and delivery quality depends on psychological safety — the willingness to flag a bug, disagree on a design, or admit uncertainty. Trust, belonging and safety are therefore both a retention and a delivery issue, they are measurable, and they matter more as AI absorbs routine coding.
 read_time: 11 min read

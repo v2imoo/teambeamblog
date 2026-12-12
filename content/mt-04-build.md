@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-27
+author: v2
 summary: A design is a blueprint. Build is where the blueprint becomes a real, runnable day — the unglamorous craft that decides whether a good design survives contact with the room.
 ai_summary: Build is the third stage of the method, between Design and Deliver. It is the craft of turning a design blueprint into a real, runnable experience — the materials, sequencing, run-of-show, logistics and contingencies that decide whether a good design actually reaches the team as intended. Build failures sink good designs quietly, which is why the stage is treated as craft, not logistics.
 read_time: 11 min read

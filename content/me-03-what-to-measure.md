@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-06-20
+author: v2
 summary: Most team metrics measure what is easy to count rather than what actually matters. The question is not whether to measure a team but what to measure — and the answer is the things that predict how the team will perform.
 ai_summary: What to measure in a team is the eight dimensions of team health — trust, communication, alignment, collaboration, decision-making, energy, belonging, and leadership — because those predict how the team will perform. Most team metrics measure activity, satisfaction, or output, which are either easy-to-count proxies or lagging results. The right targets are the underlying dimensions, read directly.
 read_time: 11 min read

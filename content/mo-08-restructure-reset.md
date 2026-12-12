@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-restructure-reset
 service_label: See restructure reset
 date: 2026-06-15
+author: komal
 summary: A reorg, a leadership change, a round of cuts — disruption leaves a team shaken: trust damaged, belonging unstable, direction unclear. The reset that follows is not automatic. It is deliberate work, and skipping it leaves the damage in place.
 ai_summary: After a restructure — a reorg, leadership change, or workforce reduction — a team is left with damaged trust, unstable belonging, and unclear direction. The reset that rebuilds the team is not automatic; it is deliberate work that many organisations skip, assuming the team will simply settle. Resetting well means deliberately rebuilding the trust the disruption damaged, restabilising belonging, and re-establishing alignment on the new direction, aimed at the specific damage the disruption caused.
 read_time: 11 min read

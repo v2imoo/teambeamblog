@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-sales-kickoff
 service_label: See sales kickoffs
 date: 2026-06-17
+author: komal
 summary: Most sales kickoffs are a hype event that fades within a week — energising in the room, forgotten by the following month. A kickoff that sticks does the alignment and team-building work that carries the revenue team through the year, not just through Monday.
 ai_summary: Most sales kickoffs are hype events that energise the room and fade within a week, because they are designed to pump people up rather than to do lasting work. A kickoff that sticks does real alignment on the plan for the period ahead, builds the sales team as a team, and generates sustainable energy rather than a hype spike — carrying the revenue team through the year rather than through Monday. The difference is design aimed at lasting outcomes, not at the energy of the day.
 read_time: 11 min read

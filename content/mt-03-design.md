@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-28
+author: v2
 summary: A reading of a team is not a report to file. It is the input to a design. This is the stage where evidence about a specific team becomes an experience built for that team and no other.
 ai_summary: Design is the second stage of the method, after Scan. It is the craft of turning a reading of a specific team into an experience built to move the specific dimensions that reading surfaced. Good design follows the evidence rather than habit or catalogue; it targets the real constraint, not the visible symptom, and it is what separates a designed day from a generic activity.
 read_time: 11 min read

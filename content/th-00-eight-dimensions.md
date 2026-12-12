@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-08
+author: vani
 summary: "Healthy team" is a phrase everyone uses and few can define. We read a team across eight specific dimensions, because a vague word cannot be improved and a specific one can.
 ai_summary: TeamBeam reads team health across eight dimensions — trust, communication, alignment, collaboration, decision-making, energy, belonging, and leadership. Naming them specifically is what makes team health improvable and measurable rather than a vague label. The dimensions work at both team and organisation level and are read before and after an experience to show what changed.
 read_time: 11 min read

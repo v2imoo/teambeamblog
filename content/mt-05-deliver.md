@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-26
+author: v2
 summary: Everything before this — the reading, the design, the build — is preparation for one thing: the day actually happening, in a room, with a real team. Delivery is where all of it either lands or does not.
 ai_summary: Deliver is the fourth stage of the method, where the read, designed and built day meets the actual team in real time. It is live facilitation — reading the room, adjusting while holding the design's intent, handling what the plan could not predict. Delivery is where preparation lands or fails, and it depends on facilitation skill that cannot be scripted.
 read_time: 11 min read

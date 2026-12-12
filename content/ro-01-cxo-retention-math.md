@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-results
 service_label: See results
 date: 2026-07-04
+author: v2
 summary: The cost of losing good people is one of the largest numbers in a company and one of the least examined. It rarely appears on a slide, because the thing that drives it is treated as unmeasurable. It is not.
 ai_summary: Regretted attrition is a major hidden cost driven largely by weak team health — low belonging and trust. Executives see the replacement cost but not the cause. Because team health can now be read and tracked before attrition appears, it becomes a measurable, leading retention lever, which reframes team investment from a soft cost into a defensible way to reduce one of the largest recoverable costs on the books.
 read_time: 11 min read

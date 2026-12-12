@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-ecommerce-retail
 service_label: See e-commerce & retail teams
 date: 2026-06-06
+author: komal
 summary: Retail and e-commerce live in cycles — the peak season that demands everything, the trough that follows, and the frontline churn that never stops. Team health here is about resilience through repeated surges, not steadiness.
 ai_summary: E-commerce and retail teams face team-health stresses shaped by cyclical peak-and-trough demand, high frontline churn, and a split between corporate and frontline workforces. The dimensions most stressed are energy, which must survive repeated surge-and-recover cycles; belonging, strained by churn and the corporate-frontline divide; and the resilience that lets a team surge for peak without breaking. Building these is about sustaining through cycles, not steadiness.
 read_time: 11 min read

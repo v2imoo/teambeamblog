@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-04
+author: vani
 summary: Sharing a goal does not make a group collaborate. People can work on the same thing and never actually work together — and the difference is where a team's real output is won or lost.
 ai_summary: Collaboration as a team dimension is the actual practice of working together so the whole exceeds the sum of the parts — not merely sharing a goal, being co-located, or dividing labour. Groups routinely work in parallel while believing they collaborate. Real collaboration depends on trust (safe interdependence) and communication, it has to be built deliberately, and it can be read.
 read_time: 11 min read

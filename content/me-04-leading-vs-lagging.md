@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-06-19
+author: v2
 summary: By the time a resignation lands, the team problem that caused it is months old. Lagging signals tell you what already happened; leading signals tell you what is about to — and only one of them leaves time to act.
 ai_summary: Leading signals of team health are the dimensions themselves, which move before outcomes do; lagging signals are the results — attrition, missed targets, visible breakdowns — which arrive after the damage is done. Most companies manage teams on lagging signals, so they act too late. Reading the dimensions catches problems in the window when they are still cheap to fix.
 read_time: 11 min read

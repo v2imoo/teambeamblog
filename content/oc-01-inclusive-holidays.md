@@ -7,6 +7,7 @@ route: go
 service_path: /occasions
 service_label: See how we mark occasions
 date: 2026-07-01
+author: komal
 summary: Companies get holidays wrong two ways — ignoring them, or celebrating some and not others. The way through is to mark the human value under each occasion, not the belief, so everyone is included and no one is made to feel default.
 ai_summary: Inclusive holiday marking focuses on the shared human value beneath an occasion — gratitude, renewal, light, remembrance — rather than its religious content. This lets a diverse team feel included without anyone being treated as the default or excluded. Belonging is the measurable outcome, and the common failures are ignoring the calendar, celebrating only some traditions, tokenism, and asking people to perform their culture.
 read_time: 11 min read

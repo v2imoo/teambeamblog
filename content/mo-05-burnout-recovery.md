@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-burnout-recovery
 service_label: See burnout recovery
 date: 2026-06-18
+author: komal
 summary: When a team has hit the wall, a pizza party does not fix it. Genuine recovery means addressing the depletion that happened and the conditions that caused it — and a perk aimed at neither will leave the team exactly as burned out as before.
 ai_summary: When a team has collectively burned out, superficial gestures like perks or one-off events do not restore it, because they address neither the depletion that occurred nor the conditions that caused it. Genuine recovery is a two-part organisational task: restoring the depleted capacity through real recovery, and changing the conditions that produced the burnout so it does not simply recur. This is team-level, organisational work — not a substitute for individual support where that is needed.
 read_time: 11 min read

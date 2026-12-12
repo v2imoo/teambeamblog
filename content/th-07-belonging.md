@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-01
+author: vani
 summary: People can be present, productive, and quietly on their way out. Belonging is whether they feel genuinely part of the team — and it predicts who stays and who contributes more reliably than almost anything you can measure.
 ai_summary: Belonging as a team dimension is whether people feel genuinely part of the team — able to bring their real selves, seen, and connected. It is distinct from comfort or fitting in, it strongly predicts retention and discretionary contribution, and it is built through genuine inclusion and being seen, not through policy or events alone. It interacts with trust and energy and can be read.
 read_time: 11 min read

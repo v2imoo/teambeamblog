@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-06-16
+author: v2
 summary: The fear that measuring a team means monitoring its people is reasonable — and avoidable. Reading team health and surveilling individuals are different acts, and confusing them destroys the trust that measurement was meant to protect.
 ai_summary: Measuring team health and surveilling individuals are different acts. Surveillance monitors individuals' activity to control them; measurement reads a team's collective state to help it. Good measurement stays at the team level, reads state rather than tracking behaviour, and serves the team rather than watching it. Confusing the two erodes the trust measurement depends on, so the distinction has to be maintained deliberately.
 read_time: 11 min read

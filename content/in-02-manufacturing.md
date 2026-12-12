@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-manufacturing
 service_label: See manufacturing teams
 date: 2026-06-12
+author: komal
 summary: On a manufacturing floor the work never stops, the team spans shifts that rarely meet, and the stakes include physical safety. Team health here is not a soft concern — it is load-bearing.
 ai_summary: Manufacturing teams face team-health stresses specific to the environment: a floor that never stops, a team split across shifts that rarely overlap, a steep floor-to-management hierarchy, and physical-safety stakes that make trust and communication load-bearing. The dimensions most stressed are trust across the shift and hierarchy divides, communication across shift handovers, and the safety climate that leadership sets.
 read_time: 11 min read

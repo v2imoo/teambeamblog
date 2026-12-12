@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-the-method
 service_label: See the method
 date: 2026-06-24
+author: v2
 summary: Skipping the diagnosis feels like saving time and money. It is the most expensive shortcut in team building, because everything you spend afterward is aimed at a problem you never actually identified.
 ai_summary: Skipping diagnosis feels like a saving and is the most expensive shortcut in team building. Its costs are concrete: money spent on a misaimed intervention, the moment wasted, the real constraint left to compound, the false confidence that the problem was addressed, and the erosion of belief that team building works at all. The diagnosis is cheap relative to what skipping it wastes.
 read_time: 11 min read

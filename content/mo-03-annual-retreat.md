@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-annual-retreat
 service_label: See annual retreats
 date: 2026-06-20
+author: komal
 summary: For most organisations the annual retreat is the one time the whole team is in the same place. That rarity makes it the most valuable moment of the year — and the easiest to waste on a generic offsite that could have happened anywhere.
 ai_summary: The annual retreat is often the one time a distributed or busy organisation is fully together in person, which makes it the most valuable team moment of the year and the easiest to waste. A retreat that counts is designed around what the specific team actually needs from its rare in-person time — read first, then designed — rather than assembled from generic offsite activities that could have happened anywhere and leave no lasting effect.
 read_time: 11 min read

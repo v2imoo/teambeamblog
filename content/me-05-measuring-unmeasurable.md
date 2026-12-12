@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-06-18
+author: v2
 summary: "You can't measure trust." It is the standard objection to taking team health seriously, and it is wrong — not because trust is easy to measure, but because unmeasurable and hard-to-measure are not the same thing.
 ai_summary: The claim that trust, belonging and other team-health dimensions are unmeasurable confuses hard-to-measure with impossible-to-measure. These dimensions are real, they have observable effects, and they can be read reliably through structured, primarily qualitative assessment. The objection usually smuggles in a demand for a single precise number, which is the wrong standard for reading something real but not numeric.
 read_time: 11 min read

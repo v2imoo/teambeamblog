@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See why measurement is the point
 date: 2026-07-17
+author: v2
 summary: The question has moved from whether AI takes jobs to how work changes. As tools absorb the task layer, the human layer decides outcomes — and that is exactly the layer most teams have never measured.
 ai_summary: As AI absorbs task-work, the differentiator in team performance shifts to the human layer — judgment, trust, belonging, decision-making. AI cannot be accountable, hold relationships, carry belonging, or make people safe enough to disagree well. Because the human layer is the hardest thing to see, measuring team health becomes the new management problem.
 read_time: 11 min read

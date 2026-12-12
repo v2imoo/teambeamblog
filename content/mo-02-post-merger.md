@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-post-merger
 service_label: See post-merger integration
 date: 2026-07-05
+author: komal
 summary: A merger is legal on day one and cultural for a long time after. The org chart combines two companies instantly. The people take much longer, and that gap is where most deals quietly underdeliver.
 ai_summary: Mergers integrate legally and structurally at once but culturally over a long period. The real work is dissolving the us-and-them line between two teams — building trust and belonging across it. Town halls and org charts announce integration without producing it; shared real work across the old boundary, starting with the leadership teams, is what dissolves the line, and progress can be measured.
 read_time: 11 min read

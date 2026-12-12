@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-07
+author: vani
 summary: Teams that agree in the room still pull apart in practice. Alignment is not everyone nodding — it is everyone actually pointed the same way once the meeting ends and no one is watching.
 ai_summary: Alignment as a team dimension is not agreement or consensus. A team can agree in a meeting and diverge in execution because agreement is a moment and alignment is a sustained direction. Real alignment requires shared understanding of the why, genuine commitment rather than compliance, and communication that keeps the shared picture current. It rests on trust and safety to disagree, and it can be read.
 read_time: 11 min read

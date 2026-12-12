@@ -7,6 +7,7 @@ route: go
 service_path: /development-facilitation
 service_label: See leadership team work
 date: 2026-07-03
+author: vani
 summary: The executive team is a team too — usually the least examined one in the company. Its health cascades. When the team at the top does not trust or align, every team below inherits it.
 ai_summary: The executive team is itself a team whose health cascades through the whole organisation. If the top team lacks trust, alignment or the ability to decide and stay decided, those failures replicate below. It is the most influential and least-examined team, hard to work on because of power and ego, and its health can be read like any other.
 read_time: 11 min read

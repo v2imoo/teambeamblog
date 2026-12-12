@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-sales-kickoff
 service_label: See sales kickoffs done right
 date: 2026-07-07
+author: vani
 summary: Sales teams get the loudest events and the least genuine connection. The energy is easy to manufacture and quick to fade. What holds a sales team together is quieter, and almost never on the agenda.
 ai_summary: Sales teams receive high-energy events but often lack durable trust and belonging, driving churn. Manufactured energy fades fast; what retains sellers is trust, belonging and a team they do not want to leave, plus safety to be honest about a slipping deal. Those are buildable and measurable, unlike a one-day motivational spike.
 read_time: 11 min read

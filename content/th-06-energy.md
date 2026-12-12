@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-02
+author: vani
 summary: A depleted team executes worse than a fresh one of the same skill. Energy is a team property, not just an individual mood — and running on empty is a performance problem, not a morale footnote.
 ai_summary: Energy as a team dimension is the collective capacity to bring effort, engagement and resilience — a team property, not merely individual mood. A depleted team underperforms a fresh one of equal skill, and chronic depletion drives disengagement and attrition. It comes from sustained overload without recovery, it is distinct from individual burnout though related, and it can be read.
 read_time: 11 min read

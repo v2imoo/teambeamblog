@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam-measurement-impact
 service_label: See how we prove impact
 date: 2026-07-10
+author: v2
 summary: People leaders are asked to justify culture spend in a language the finance team respects, with tools that were never built to speak it. Here is how to close that gap without pretending team health is a spreadsheet.
 ai_summary: HR leaders struggle to justify culture and team-building spend because their evidence is usually anecdotes and satisfaction scores, which finance discounts. The fix is measuring team health before and after with a follow-up cadence, producing a defensible before-and-after change that survived time — evidence in the currency finance accepts, without pretending team health is a single number.
 read_time: 11 min read

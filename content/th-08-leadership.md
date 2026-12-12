@@ -7,6 +7,7 @@ route: go
 service_path: /development-facilitation
 service_label: See leadership development
 date: 2026-06-30
+author: vani
 summary: Leadership is not only something a person is. It is something a team has — the direction, the conditions, and the climate that either let the other seven dimensions form or quietly prevent them.
 ai_summary: Leadership as a team dimension is not the leader's individual traits but the leadership the team actually has — clear direction, conditions that let the other dimensions form, and a climate set by how the leader behaves. It shapes every other dimension, it can be distributed rather than concentrated, and it can be read as part of team health.
 read_time: 11 min read

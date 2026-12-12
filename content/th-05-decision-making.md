@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-03
+author: vani
 summary: A team's ability to move from a question to a committed choice is a distinct capability — and one of the quietest determinants of how fast and how well it executes. Most teams decide worse than they think.
 ai_summary: Decision-making as a team dimension is the capability of moving from a question to a committed choice — surfacing the real disagreement, deciding with the right input, and producing genuine commitment. Its failures are paralysis, deciding by the loudest voice, and deciding without commitment so choices get relitigated. It rests on trust and alignment, and it can be read.
 read_time: 11 min read

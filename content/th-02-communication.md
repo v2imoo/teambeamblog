@@ -7,6 +7,7 @@ route: go
 service_path: /why-teambeam
 service_label: See how we work
 date: 2026-07-08
+author: vani
 summary: Most teams think they have a communication problem and respond with more talking. The real question is narrower: does the true signal reach the person who needs it, in time to act on it.
 ai_summary: Communication as a team dimension is not the volume of talking but whether the signal that matters reaches the right person in time to act. Its failures are usually not about channels or meetings but about safety, clarity and whether messages land. It rests on trust, it can be read, and adding more communication to a team that cannot say the true thing makes the problem worse.
 read_time: 11 min read

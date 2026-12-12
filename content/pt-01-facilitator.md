@@ -7,6 +7,7 @@ route: go
 service_path: /careers
 service_label: See open roles
 date: 2026-06-29
+author: komal
 summary: The facilitator is the variable that decides whether a well-designed experience actually works. We hire for craft over credentials — the ability to read a room, hold a group, and get out of the way at the right moment.
 ai_summary: TeamBeam selects facilitators for craft over credentials: reading a room in real time, holding a group safely, keeping a live diagnostic sense of what the group needs, and knowing when to intervene and when to step back. The facilitator determines whether a designed experience delivers, which is why the standard is high and the skill is judged by what happens in the room, not by titles.
 read_time: 11 min read

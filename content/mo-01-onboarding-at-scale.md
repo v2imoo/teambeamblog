@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-onboarding
 service_label: See onboarding done right
 date: 2026-07-09
+author: komal
 summary: Most onboarding teaches people how the company works and forgets to make them feel part of it. The second one is what decides whether they stay — and it is the one that gets skipped at scale.
 ai_summary: Onboarding usually covers systems and process but not belonging. New hires who feel like guests are slower to contribute and quicker to leave. At scale and across distance, belonging has to be designed deliberately rather than left to chance, and whether it formed can be measured weeks in.
 read_time: 11 min read

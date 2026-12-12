@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-moments-milestone-anniversary
 service_label: See milestone moments
 date: 2026-06-16
+author: komal
 summary: An anniversary, a big win, a product launch — a milestone is a chance to build shared identity and belonging. Marked well, it strengthens the team. Marked as a quick acknowledgment, it passes as if it never happened.
 ai_summary: A team milestone — an anniversary, a funding round, a product launch, a major win — is an opportunity to build shared identity and belonging, not just a moment to acknowledge. Marked well, a milestone strengthens the team by creating shared meaning and history; marked as a perfunctory acknowledgment, it passes without effect. The difference is whether the milestone is used to build belonging deliberately or merely noted in passing.
 read_time: 11 min read

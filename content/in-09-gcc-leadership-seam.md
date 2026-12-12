@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve
 service_label: See who we serve
 date: 2026-06-05
+author: komal
 summary: A global capability centre's future is decided less by its capabilities than by one relationship: the seam between HQ leadership and centre leadership. Where that seam is strong, the centre rises. Where it is weak, the centre stays a cost line.
 ai_summary: A global capability centre's trajectory is determined substantially by the leadership relationship across the HQ-to-centre seam. Where HQ and centre leadership genuinely trust each other, are aligned, and partner as one leadership team, the centre moves up the value chain; where the seam is weak, the centre stays a low-trust, low-autonomy cost centre. The dimensions most stressed are trust across the seam, alignment between HQ and centre, and leadership operating as one team across two continents.
 read_time: 11 min read

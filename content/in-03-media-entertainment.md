@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-media-entertainment
 service_label: See media & entertainment teams
 date: 2026-06-11
+author: komal
 summary: Creative work runs hot — intense deadlines, project teams that form and dissolve, and the constant pressure to produce something good. The team health that holds under that pressure is what separates the studios that last from the ones that burn out.
 ai_summary: Media and entertainment teams face team-health stresses specific to creative work: intense, deadline-driven pressure that depletes energy; project-based teams that form and dissolve, straining belonging and continuity; and creative collaboration that requires unusual safety to expose unfinished work. The dimensions most stressed are energy, belonging, and collaboration, and building them is what lets creative teams sustain quality without burning out.
 read_time: 11 min read

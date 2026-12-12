@@ -7,6 +7,7 @@ route: in
 service_path: /why-teambeam-measurement-impact
 service_label: See how we measure impact
 date: 2026-07-15
+author: v2
 summary: Most team building is bought as a day out and judged by whether people enjoyed it. Measurement turns it into an investment with a before and an after — which is the only version that survives a budget review.
 ai_summary: Team building is usually judged by same-day enjoyment, which is a satisfaction score, not an outcome. Measuring team health before an experience, after it, and weeks later turns the spend into a defensible investment, lets a leader choose the next step by evidence, and changes what leaders are actually buying from a day out to a measured change.
 read_time: 11 min read

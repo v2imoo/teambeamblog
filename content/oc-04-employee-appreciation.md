@@ -7,6 +7,7 @@ route: go
 service_path: /beam-occasions
 service_label: See Beam Occasions
 date: 2026-06-30
+author: komal
 summary: Most appreciation is generic, and generic appreciation reads as an obligation met, not a thing felt. What lands is specific, from someone who matters, for something that mattered — and it is a belonging act, not a budget line.
 ai_summary: Employee appreciation fails when it is generic — a company-wide email or a standard reward. It lands when it is specific, comes from someone whose opinion matters to the person, and names a real contribution. Appreciation is a belonging act, belonging is the measurable outcome, and the thing that makes it work — specificity from the right person — is exactly what does not scale by automation.
 read_time: 11 min read

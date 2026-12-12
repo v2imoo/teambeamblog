@@ -7,6 +7,7 @@ route: go
 service_path: /who-we-serve-industries-non-profit
 service_label: See non-profit teams
 date: 2026-06-07
+author: komal
 summary: Mission is a non-profit's greatest asset and its most dangerous blind spot. The same devotion that energises a team can mask its depletion — because when the work is for a cause, sacrifice feels like commitment rather than a warning sign.
 ai_summary: Non-profit teams run on mission, which is both their greatest strength and their central team-health risk. Mission energises teams and creates belonging, but it also masks depletion, because sacrifice for a cause feels virtuous rather than dangerous, and under-resourcing gets justified by the mission. The dimensions most stressed are energy, where mission hides burnout, and belonging, where mission both builds and can be weaponised.
 read_time: 11 min read
